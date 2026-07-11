@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Central — Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <span class="logo__mark">M</span>
+        <span class="logo__name">Mercado Central</span>
+      </div>
+      <nav class="nav">
+        <a href="#productos" class="nav__link">Productos</a>
+        <a href="#nosotros" class="nav__link">Nosotros</a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Productos frescos, precios justos</p>
+      <h1 class="hero__title">Lo mejor del<br /><em>mercado</em>, en tu puerta</h1>
+      <p class="hero__sub">Selección diaria de productos locales. Sin intermediarios, sin sorpresas.</p>
+      <a href="#productos" class="btn btn--primary">Ver productos</a>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__badge">
+        <span class="hero__badge-num">500+</span>
+        <span class="hero__badge-label">clientes satisfechos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="categories">
+    <div class="container">
+      <div class="categories__grid">
+        <button class="cat-pill cat-pill--active" data-cat="todos">Todos</button>
+        <button class="cat-pill" data-cat="frutas">Frutas</button>
+        <button class="cat-pill" data-cat="verduras">Verduras</button>
+        <button class="cat-pill" data-cat="lacteos">Lácteos</button>
+        <button class="cat-pill" data-cat="panaderia">Panadería</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos" id="productos">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Productos disponibles</h2>
+        <p class="section-sub">Actualizado hoy</p>
+      </div>
+      <div class="productos__grid" id="productosGrid">
+        <!-- Se genera con JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRITO LATERAL -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Tu carrito</h3>
+      <button class="cart-drawer__close" id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn">Finalizar compra</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" id="closeModal">✕</button>
+      <h3 class="modal__title">Confirmar pedido</h3>
+      <div id="modalSummary"></div>
+      <div class="modal__form">
+        <label class="form-label">Nombre completo
+          <input class="form-input" type="text" id="clientName" placeholder="Ana García" />
+        </label>
+        <label class="form-label">Dirección de entrega
+          <input class="form-input" type="text" id="clientAddress" placeholder="Calle Principal 123" />
+        </label>
+        <label class="form-label">Teléfono
+          <input class="form-input" type="tel" id="clientPhone" placeholder="+503 7000 0000" />
+        </label>
+      </div>
+      <div class="modal__total">
+        Total a pagar: <strong id="modalTotal"></strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="confirmBtn">Confirmar pedido</button>
+    </div>
+  </div>
+
+  <!-- NOSOTROS -->
+  <section class="nosotros" id="nosotros">
+    <div class="container nosotros__inner">
+      <div class="nosotros__text">
+        <p class="hero__eyebrow">Quiénes somos</p>
+        <h2 class="section-title">Directo del productor<br />a tu mesa</h2>
+        <p>Somos un mercado local que conecta productores artesanales con familias que valoran la calidad. Trabajamos con proveedores verificados y entregamos el mismo día.</p>
+      </div>
+      <div class="nosotros__stats">
+        <div class="stat">
+          <span class="stat__num">12</span>
+          <span class="stat__label">Productores locales</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">48h</span>
+          <span class="stat__label">Del campo a tu puerta</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">98%</span>
+          <span class="stat__label">Clientes satisfechos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="container contacto__inner">
+      <h2 class="section-title">¿Tienes alguna pregunta?</h2>
+      <p>Escríbenos y te respondemos en menos de una hora.</p>
+      <form class="contacto__form" id="contactForm">
+        <input class="form-input" type="text" placeholder="Tu nombre" required />
+        <input class="form-input" type="email" placeholder="Tu correo" required />
+        <textarea class="form-input form-textarea" placeholder="Tu mensaje..." required></textarea>
+        <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo__name">Mercado Central</span>
+      <span class="footer__copy">© 2025 — Todos los derechos reservados</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
